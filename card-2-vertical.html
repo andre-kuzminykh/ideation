@@ -1,0 +1,258 @@
+<!--
+  Академия датаиста — Card 02 (Prompt Engineering)
+  Vertical / portrait "screen" example.
+  Self-contained: inline SVG sprite + inline CSS, no external assets.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Академия датаиста — Prompt Engineering (вертикаль)</title>
+<style>
+  :root{
+    --flame:#f97316;
+    --plum:#8854f3;
+    --blue:#3b82f6;
+    --green:#22c55e;
+
+    --ink:#16141c;
+    --ink-soft:#5c5768;
+    --ink-faint:#918ca1;
+    --line:#eceaf3;
+    --line-soft:#f4f2f8;
+    --paper:#ffffff;
+
+    --stage:#e9e7f0;            /* soft plum-biased neutral behind the card */
+    --stage-grain:rgba(136,84,243,.05);
+    --card-shadow:0 30px 80px -30px rgba(30,20,60,.45), 0 4px 16px rgba(30,20,60,.10);
+
+    --grad:linear-gradient(90deg,var(--plum) 0%,#a15bd8 42%,var(--flame) 100%);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --stage:#0d0c12; --stage-grain:rgba(136,84,243,.10);
+           --card-shadow:0 40px 90px -30px rgba(0,0,0,.7), 0 2px 10px rgba(0,0,0,.5); }
+  }
+  :root[data-theme="light"]{ --stage:#e9e7f0; --stage-grain:rgba(136,84,243,.05); }
+  :root[data-theme="dark"]{ --stage:#0d0c12; --stage-grain:rgba(136,84,243,.10); }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:'Manrope','Onest','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    background:
+      radial-gradient(120% 80% at 50% -10%, var(--stage-grain), transparent 60%),
+      var(--stage);
+    display:grid;place-items:center;padding:18px;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+
+  /* ---------------- the vertical screen ---------------- */
+  .screen{
+    position:relative;
+    aspect-ratio:9/16;
+    height:min(94svh,940px);
+    max-width:96vw;
+    background:var(--paper);
+    border-radius:30px;
+    box-shadow:var(--card-shadow);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    container-type:size;                 /* everything scales via cqw */
+    color:var(--ink);
+  }
+
+  .ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;
+       stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+
+  /* ===== TOP (white) ===== */
+  .top{
+    flex:1 1 auto;min-height:0;
+    padding:5.6cqw 6.8cqw 2.6cqw;
+    display:flex;flex-direction:column;
+  }
+
+  .brand-row{display:flex;align-items:center;justify-content:space-between;gap:3cqw}
+  .brand{display:flex;align-items:center;gap:2.8cqw}
+  .badge{
+    width:11.2cqw;height:11.2cqw;border-radius:26%;
+    background:var(--grad);color:#fff;
+    display:grid;place-items:center;font-size:6cqw;
+    box-shadow:0 4cqw 9cqw -4cqw rgba(136,84,243,.65);
+  }
+  .wordmark{display:flex;flex-direction:column;line-height:1}
+  .wordmark .l1{font-size:2.35cqw;letter-spacing:.42em;font-weight:700;color:var(--ink-faint);text-transform:uppercase}
+  .wordmark .l2{font-size:4.2cqw;font-weight:800;letter-spacing:-.01em;margin-top:.9cqw}
+  .idx{font-size:2.7cqw;font-weight:800;letter-spacing:.16em;color:var(--ink-faint);
+       font-variant-numeric:tabular-nums}
+
+  .head{margin-top:4.4cqw}
+  .kicker{font-size:2.7cqw;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+          color:var(--blue);margin:0}
+  .title{display:flex;align-items:center;gap:3cqw;margin:2.4cqw 0 0;
+         font-size:6.6cqw;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+  .title .num{
+    flex:none;width:9.4cqw;height:9.4cqw;border-radius:24%;
+    background:rgba(59,130,246,.12);color:var(--blue);
+    display:grid;place-items:center;font-size:5cqw;font-weight:800;
+  }
+  .subtitle{margin:2.6cqw 0 0;font-size:3.5cqw;font-weight:500;color:var(--ink-soft)}
+
+  /* ---- prompt -> answer flow (stacked for portrait) ---- */
+  .flow{margin:auto 0;padding-top:2.6cqw;display:flex;flex-direction:column;align-items:center;gap:1.5cqw}
+
+  .pcard{
+    width:100%;background:#fff;border:1px solid var(--line);border-radius:4.6cqw;
+    padding:3cqw 3.6cqw;box-shadow:0 3cqw 10cqw -6cqw rgba(30,20,60,.22);
+  }
+  .ph{display:flex;align-items:center;gap:2.2cqw;font-size:2.6cqw;font-weight:800;
+      letter-spacing:.16em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:2.4cqw}
+  .ph .ico{font-size:3.8cqw;color:var(--ink)}
+
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw}
+  .prow{
+    border:1.5px solid;border-radius:2.6cqw;padding:2.6cqw 3.4cqw;
+    font-size:3.2cqw;font-weight:700;background:#fff;
+    opacity:0;animation:rowIn .5s ease forwards;
+  }
+
+  .aline{
+    height:3.2cqw;border-radius:99px;margin-top:2.8cqw;
+    background:linear-gradient(90deg,var(--line) 0%,#e3e0ec 100%);
+    transform-origin:left center;transform:scaleX(0);
+    animation:barGrow .7s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .aline:first-of-type{margin-top:0}
+  .aline.lead{background:var(--grad);opacity:.9}
+
+  .conn{color:var(--plum);font-size:4.8cqw;animation:bob 1.8s ease-in-out infinite;line-height:0}
+
+  .chip{
+    margin-top:.6cqw;display:inline-flex;align-items:center;gap:2.2cqw;
+    background:var(--line-soft);border:1px solid var(--line);border-radius:99px;
+    padding:2.4cqw 4.6cqw;font-size:3cqw;font-weight:700;color:var(--ink);
+    opacity:0;animation:pop .5s ease .9s forwards;
+  }
+  .chip .ico{font-size:4cqw;color:var(--flame)}
+
+  /* ===== DIVIDER — the purple→orange bar ("палочка") ===== */
+  .divider{position:relative;flex:none;height:1.5cqw;background:var(--grad)}
+  .divider::after{
+    content:"";position:absolute;inset:-2.4cqw 0 auto;height:6cqw;
+    background:var(--grad);filter:blur(5cqw);opacity:.45;
+  }
+
+  /* ===== BOTTOM (white) — the "subtitles" zone ===== */
+  .bottom{
+    flex:none;
+    padding:4.6cqw 7.2cqw 4.6cqw;
+    display:flex;flex-direction:column;gap:3.4cqw;
+    background:
+      linear-gradient(180deg,rgba(136,84,243,.05),transparent 30%),
+      #fff;
+  }
+  .cc{display:flex;align-items:center;gap:2.2cqw;font-size:2.5cqw;font-weight:800;
+      letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint)}
+  .cc .dot{width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--flame)}
+
+  .caption{font-size:4.35cqw;line-height:1.3;letter-spacing:-.01em;font-weight:600;margin:0}
+  .caption b{font-weight:800}
+  .caption .em{
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .caption .muted{color:var(--ink-soft);font-weight:600}
+
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:3cqw;margin-top:.6cqw}
+  .dots{display:flex;gap:1.8cqw}
+  .dots i{width:2cqw;height:2cqw;border-radius:50%;background:var(--line);transition:.2s}
+  .dots i.on{width:6.4cqw;border-radius:99px;background:var(--grad)}
+  .foot .sig{font-size:2.7cqw;font-weight:800;color:var(--ink-faint);letter-spacing:.02em}
+
+  /* ---------------- motion ---------------- */
+  @keyframes rowIn{from{opacity:0;transform:translateX(-2.6cqw)}to{opacity:1;transform:none}}
+  @keyframes barGrow{to{transform:scaleX(1)}}
+  @keyframes pop{from{opacity:0;transform:translateY(2cqw)}to{opacity:1;transform:none}}
+  @keyframes bob{0%,100%{transform:translateY(-.6cqw)}50%{transform:translateY(.9cqw)}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important}
+    .prow,.chip{opacity:1!important}
+    .aline{transform:scaleX(1)!important}
+  }
+
+  /* full-bleed export (?export) — clean 9:16 PNG, no stage/radius/shadow */
+  :root.export body{padding:0;background:#fff}
+  :root.export .screen{height:100vh;max-width:100vw;border-radius:0;box-shadow:none}
+</style>
+
+<!-- inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9 12 5l10 4-10 4z"/><path d="M6 11v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6v-4"/><path d="M22 9v4.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-chat-check" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/><path d="m8.5 9.6 2.2 2.2 4.4-4.4"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14.5C7 13.5 6 11.9 6 10a6 6 0 0 1 12 0c0 1.9-1 3.5-2.5 4.5-.6.4-1 .9-1 1.6v.4H9.5v-.4c0-.7-.4-1.2-1-1.6z"/></symbol>
+</defs></svg>
+
+<section class="screen" role="img"
+  aria-label="Академия датаиста, слайд 2 из 8. Уровень 1 — Prompt Engineering. Учимся правильно просить модель. Один промт — один ответ. Хороший промт улучшает ответ ИИ, но хороший ответ — это ещё не итоговый результат.">
+
+  <!-- ===== TOP ===== -->
+  <div class="top">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="badge"><svg class="ico"><use href="#i-cap"/></svg></div>
+        <div class="wordmark">
+          <span class="l1">Академия</span>
+          <span class="l2">датаиста</span>
+        </div>
+      </div>
+      <div class="idx">02 / 08</div>
+    </div>
+
+    <div class="head">
+      <p class="kicker">Уровень&nbsp;1</p>
+      <h1 class="title"><span class="num">1</span> Prompt Engineering</h1>
+      <p class="subtitle">Учимся правильно просить модель</p>
+    </div>
+
+    <div class="flow">
+      <div class="pcard prompt">
+        <div class="ph"><svg class="ico"><use href="#i-chat"/></svg> Промт</div>
+        <div class="pgrid">
+          <div class="prow" style="border-color:var(--blue);color:var(--blue);animation-delay:.05s">Роль</div>
+          <div class="prow" style="border-color:var(--flame);color:var(--flame);animation-delay:.18s">Формат</div>
+          <div class="prow" style="border-color:var(--plum);color:var(--plum);animation-delay:.31s">Ограничения</div>
+          <div class="prow" style="border-color:var(--green);color:var(--green);animation-delay:.44s">Примеры</div>
+        </div>
+      </div>
+
+      <div class="conn"><svg class="ico"><use href="#i-chevron-down"/></svg></div>
+
+      <div class="pcard answer">
+        <div class="ph"><svg class="ico"><use href="#i-chat-check"/></svg> Ответ</div>
+        <div class="aline lead" style="width:92%;animation-delay:.55s"></div>
+        <div class="aline" style="width:74%;animation-delay:.7s"></div>
+        <div class="aline" style="width:60%;animation-delay:.85s"></div>
+      </div>
+
+      <span class="chip">Один промт <svg class="ico"><use href="#i-arrow"/></svg> один ответ</span>
+    </div>
+  </div>
+
+  <!-- ===== DIVIDER ===== -->
+  <div class="divider"></div>
+
+  <!-- ===== BOTTOM (subtitles) ===== -->
+  <div class="bottom">
+    <div class="cc"><span class="dot"></span> Вывод</div>
+    <p class="caption">
+      <b>Хороший промт улучшает ответ ИИ.</b>
+      <span class="muted">Но хороший ответ — это ещё <span class="em">не итоговый результат</span>.</span>
+    </p>
+    <div class="foot">
+      <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="sig">Академия датаиста</span>
+    </div>
+  </div>
+</section>
+<script>if(location.search.indexOf('export')>-1)document.documentElement.classList.add('export');</script>
